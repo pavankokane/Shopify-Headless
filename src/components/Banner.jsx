@@ -1,133 +1,115 @@
-import React from "react";
-import Slider from "react-slick";
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-function SampleNextArrow(props) {
-  const { className, onClick } = props;
-  return (
-    <div
-      className={`${className} absolute top-1/2 right-3 z-50 transform -translate-y-1/2 cursor-pointer`}
-      onClick={onClick}
-    >
-      <svg
-        width="46"
-        height="46"
-        viewBox="0 0 46 46"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <circle
-          cx="23"
-          cy="23"
-          r="22.5"
-          transform="matrix(-1 0 0 1 46 0)"
-          stroke="#000"
-          fill="white"
-        />
-        <path
-          d="M20.1535 29.3982C20.3049 29.3982 20.4564 29.3403 20.572 29.2248L26.4911 23.3056C26.7224 23.0744 26.7224 22.6998 26.4911 22.4687L20.572 16.5496C20.3407 16.3183 19.9661 16.3183 19.735 16.5496C19.5039 16.7809 19.5037 17.1554 19.735 17.3865L25.2356 22.8872L19.735 28.3878C19.5037 28.6191 19.5037 28.9936 19.735 29.2248C19.8506 29.3403 20.0021 29.3982 20.1535 29.3982Z"
-          fill="#000"
-        />
-      </svg>
-    </div>
-  );
-}
+const SLIDES = [
+  {
+    id: "torrido",
+    link: "collections/torrido",
+    alt: "Rupa Torrido Thermals",
+    mobileImg: "https://rupa-corporate.myshopify.com/cdn/shop/files/TORRIDO_42d04118-a1db-4b6d-aa22-e4971b80cf86.jpg?v=1732100078",
+    desktopImg: "https://rupa-corporate.myshopify.com/cdn/shop/files/RUPA-TORRIDO.jpg?v=1732100055"
+  },
+  {
+    id: "colors",
+    link: "collections/colors",
+    alt: "Live Colors Collection",
+    mobileImg: "https://rupa-corporate.myshopify.com/cdn/shop/files/LIVE-COLORS_1108a529-6fe3-41ee-9bb7-b9e08803a930.jpg?v=1732099419",
+    desktopImg: "https://rupa-corporate.myshopify.com/cdn/shop/files/LIVE-COLORS.jpg?v=1732099370"
+  },
+  {
+    id: "jon",
+    link: "collections/jon",
+    alt: "Jon Thermal Premium Collection",
+    mobileImg: "https://rupa-corporate.myshopify.com/cdn/shop/files/JON-THERMAL-RKjpg_631a20d5-de53-4625-88b6-3fffe5d4cb6f.jpg?v=1732099317",
+    desktopImg: "https://rupa-corporate.myshopify.com/cdn/shop/files/JON-THERMAL-RK.jpg?v=1732099849"
+  }
+];
 
-function SamplePrevArrow(props) {
-  const { className, onClick } = props;
-  return (
-    <div
-      className={`${className} absolute top-1/2 left-3 z-50 transform -translate-y-1/2 cursor-pointer`}
-      onClick={onClick}
-    >
-      <svg
-        width="46"
-        height="46"
-        viewBox="0 0 46 46"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <circle cx="23" cy="23" r="22.5" stroke="#000" fill="white" />
-        <path
-          d="M25.8465 29.3982C25.6951 29.3982 25.5436 29.3403 25.428 29.2248L19.5089 23.3056C19.2776 23.0744 19.2776 22.6998 19.5089 22.4687L25.428 16.5496C25.6593 16.3183 26.0339 16.3183 26.265 16.5496C26.4961 16.7809 26.4963 17.1554 26.265 17.3865L20.7644 22.8872L26.265 28.3878C26.4963 28.6191 26.4963 28.9936 26.265 29.2248C26.1494 29.3403 25.9979 29.3982 25.8465 29.3982Z"
-          fill="#000"
-        />
-      </svg>
-    </div>
-  );
-}
+export default function Banner() {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-const Banner = () => {
-  var settings = {
-    arrows: true,
-    dots: false,
-    infinite: true,
-    speed: 500,
-    slidesToShow: 1,
-    slidesToScroll: 1,
-    nextArrow: <SampleNextArrow />,
-    prevArrow: <SamplePrevArrow />,
+  // Auto-play timer (changes slide every 5 seconds)
+  useEffect(() => {
+    if (isPaused) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % SLIDES.length);
+    }, 5000);
+    return () => clearInterval(interval);
+  }, [isPaused]);
+
+  const prevSlide = () => {
+    setCurrentIndex((prev) => (prev - 1 + SLIDES.length) % SLIDES.length);
+  };
+
+  const nextSlide = () => {
+    setCurrentIndex((prev) => (prev + 1) % SLIDES.length);
   };
 
   return (
-    <div className="slider-container">
-      <Slider {...settings}>
-        <div className="banner-div">
-          <Link to="collections/torrido">
-            <picture>
-              <source
-                media="(max-width:600px)"
-                srcSet="https://rupa-corporate.myshopify.com/cdn/shop/files/TORRIDO_42d04118-a1db-4b6d-aa22-e4971b80cf86.jpg?v=1732100078"
-              />
-              <img
-                className="banner-img w-full h-auto"
-                src="https://rupa-corporate.myshopify.com/cdn/shop/files/RUPA-TORRIDO.jpg?v=1732100055"
-                height="604"
-                width="1366"
-                alt="Torrido"
-              />
-            </picture>
-          </Link>
-        </div>
-        <div className="banner-div">
-          <Link to="collections/colors">
-            <picture>
-              <source
-                media="(max-width:600px)"
-                srcSet="https://rupa-corporate.myshopify.com/cdn/shop/files/LIVE-COLORS_1108a529-6fe3-41ee-9bb7-b9e08803a930.jpg?v=1732099419"
-              />
-              <img
-                className="banner-img w-full h-auto"
-                src="https://rupa-corporate.myshopify.com/cdn/shop/files/LIVE-COLORS.jpg?v=1732099370"
-                height="604"
-                width="1366"
-                alt="Colors"
-              />
-            </picture>
-          </Link>
-        </div>
-        <div className="banner-div">
-          <Link to="collections/jon">
-            <picture>
-              <source
-                media="(max-width:600px)"
-                srcSet="https://rupa-corporate.myshopify.com/cdn/shop/files/JON-THERMAL-RKjpg_631a20d5-de53-4625-88b6-3fffe5d4cb6f.jpg?v=1732099317"
-              />
-              <img
-                className="banner-img w-full h-auto"
-                src="https://rupa-corporate.myshopify.com/cdn/shop/files/JON-THERMAL-RK.jpg?v=1732099849"
-                height="604"
-                width="1366"
-                alt="jon"
-              />
-            </picture>
-          </Link>
-        </div>
-      </Slider>
+    <div 
+      className="relative w-full overflow-hidden group bg-gray-900 shadow-md"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      {/* Slides Container */}
+      <div 
+        className="flex transition-transform duration-700 ease-out w-full"
+        style={{ transform: `translateX(-${currentIndex * 100}%)` }}
+      >
+        {SLIDES.map((slide) => (
+          <div key={slide.id} className="w-full flex-shrink-0">
+            <Link to={slide.link} className="block w-full">
+              <picture>
+                <source media="(max-width: 640px)" srcSet={slide.mobileImg} />
+                <img
+                  src={slide.desktopImg}
+                  alt={slide.alt}
+                  className="w-full h-auto object-cover max-h-[640px] transition-transform duration-500 hover:scale-[1.01]"
+                  loading="eager"
+                  width="1366"
+                  height="604"
+                />
+              </picture>
+            </Link>
+          </div>
+        ))}
+      </div>
+
+      {/* Prev Arrow */}
+      <button
+        onClick={prevSlide}
+        aria-label="Previous Slide"
+        className="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-gray-900 shadow-xl flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 transform hover:scale-110 active:scale-95 z-20 border border-gray-100"
+      >
+        <ChevronLeft className="w-6 h-6 text-gray-900 stroke-[2.5]" />
+      </button>
+
+      {/* Next Arrow */}
+      <button
+        onClick={nextSlide}
+        aria-label="Next Slide"
+        className="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/90 hover:bg-white text-gray-900 shadow-xl flex items-center justify-center transition-all opacity-80 group-hover:opacity-100 transform hover:scale-110 active:scale-95 z-20 border border-gray-100"
+      >
+        <ChevronRight className="w-6 h-6 text-gray-900 stroke-[2.5]" />
+      </button>
+
+      {/* Pagination Dot Indicators */}
+      <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20 bg-black/30 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/20">
+        {SLIDES.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => setCurrentIndex(idx)}
+            aria-label={`Go to slide ${idx + 1}`}
+            className={`transition-all rounded-full ${
+              currentIndex === idx 
+                ? "w-7 h-2.5 bg-brand-500 shadow-md" 
+                : "w-2.5 h-2.5 bg-white/60 hover:bg-white"
+            }`}
+          />
+        ))}
+      </div>
     </div>
   );
-};
-
-export default Banner;
+}
